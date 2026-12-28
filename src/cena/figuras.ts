@@ -20,13 +20,33 @@ function poligono(ctx: Ctx, pontos: Ponto[]) {
   ctx.fill();
 }
 
-/** Agachado na beirada, com um bastão em cada mão. */
-function vigilante(ctx: Ctx, t: number) {
+/** Ponto entre a pose parada e a pose no ar. */
+const entre = ([x1, y1]: Ponto, [x2, y2]: Ponto, k: number): Ponto => [x1 + (x2 - x1) * k, y1 + (y2 - y1) * k];
+
+function pe(ctx: Ctx, [x, y]: Ponto, giro: number, pontos: Ponto[]) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(giro);
+  poligono(ctx, pontos);
+  ctx.restore();
+}
+
+/** Agachado na beirada, com um bastão em cada mão. No ar, encolhe para a cambalhota. */
+function vigilante(ctx: Ctx, t: number, ar: number) {
   const cor = CORES.azul;
-  const respiro = Math.sin(t * 1.6) * 0.7;
-  const quadril: Ponto = [-7, -25];
-  const peito: Ponto = [5, -50 + respiro];
-  const cabeca: Ponto = [12, -65 + respiro];
+  const r = Math.sin(t * 1.6) * 0.7 * (1 - ar);
+  const p = (x: number, y: number, ax: number, ay: number) => entre([x, y], [ax, ay], ar);
+  const quadril = p(-7, -25, -8, -34);
+  const peito = p(5, -50 + r, 6, -52);
+  const cabeca = p(12, -65 + r, 16, -64);
+  const joelhoTras = p(-22, -17, 6, -30);
+  const peTras = p(-15, -2, -10, -17);
+  const joelhoFrente = p(15, -28, 14, -36);
+  const peFrente = p(10, -3, 1, -20);
+  const cotoveloTras = p(-17, -46 + r, -11, -62);
+  const maoTras = p(-27, -33 + r, -21, -72);
+  const cotovelo = p(20, -43 + r, 21, -46);
+  const mao = p(29, -31 + r, 31, -54);
   const bastao = (de: Ponto, ate: Ponto) => {
     ctx.lineCap = "round";
     ctx.strokeStyle = cor.tinta;
@@ -38,72 +58,75 @@ function vigilante(ctx: Ctx, t: number) {
     ctx.strokeStyle = cor.brilho;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(de[0] + (ate[0] - de[0]) * 0.36, de[1] + (ate[1] - de[1]) * 0.36);
+    ctx.moveTo(...entre(de, ate, 0.36));
     ctx.lineTo(...ate);
     ctx.stroke();
   };
 
-  bastao([-27, -33 + respiro], [-52, -48 + respiro]);
+  bastao(maoTras, p(-52, -48 + r, -44, -88));
   ctx.fillStyle = cor.tinta;
   // perna de trás, braço de trás
-  membro(ctx, quadril, 7, [-22, -17], 5);
-  membro(ctx, [-22, -17], 4.8, [-15, -2], 3);
-  poligono(ctx, [[-18, -4], [-5, -1], [-5, 0], [-19, 0]]);
-  membro(ctx, [-1, -52 + respiro], 5, [-17, -46 + respiro], 3.8);
-  membro(ctx, [-17, -46 + respiro], 3.6, [-27, -33 + respiro], 2.6);
+  membro(ctx, quadril, 7, joelhoTras, 5);
+  membro(ctx, joelhoTras, 4.8, peTras, 3);
+  pe(ctx, peTras, ar * 0.9, [[-3, -2], [10, 1], [10, 2], [-4, 2]]);
+  membro(ctx, [peito[0] - 6, peito[1] - 2], 5, cotoveloTras, 3.8);
+  membro(ctx, cotoveloTras, 3.6, maoTras, 2.6);
   // tronco
   membro(ctx, quadril, 7, peito, 9.5);
   // perna da frente
-  membro(ctx, quadril, 7.5, [15, -28], 5.6);
-  membro(ctx, [15, -28], 5.2, [10, -3], 3);
-  poligono(ctx, [[7, -4], [13, -4], [22, -1], [22, 0], [7, 0]]);
+  membro(ctx, quadril, 7.5, joelhoFrente, 5.6);
+  membro(ctx, joelhoFrente, 5.2, peFrente, 3);
+  pe(ctx, peFrente, ar * 0.9, [[-3, -1], [3, -1], [12, 2], [12, 3], [-3, 3]]);
   // cabeça e cabelo
   membro(ctx, peito, 4, cabeca, 3.6);
+  const [cx, cy] = cabeca;
   ctx.beginPath();
-  ctx.ellipse(cabeca[0], cabeca[1] - 3, 5.8, 7, 0.25, 0, Math.PI * 2);
+  ctx.ellipse(cx, cy - 3, 5.8, 7, 0.25, 0, Math.PI * 2);
   ctx.fill();
   poligono(ctx, [
-    [cabeca[0] - 7, cabeca[1] + 1], [cabeca[0] - 10, cabeca[1] - 5], [cabeca[0] - 6, cabeca[1] - 6], [cabeca[0] - 7, cabeca[1] - 12],
-    [cabeca[0] - 1, cabeca[1] - 10], [cabeca[0] + 3, cabeca[1] - 14], [cabeca[0] + 5, cabeca[1] - 9], [cabeca[0] + 9, cabeca[1] - 8], [cabeca[0] + 5, cabeca[1] - 4],
+    [cx - 7, cy + 1], [cx - 10, cy - 5], [cx - 6, cy - 6], [cx - 7, cy - 12],
+    [cx - 1, cy - 10], [cx + 3, cy - 14], [cx + 5, cy - 9], [cx + 9, cy - 8], [cx + 5, cy - 4],
   ]);
   // braço da frente, com a faixa que desce do ombro
-  const cotovelo: Ponto = [20, -43 + respiro];
-  const mao: Ponto = [29, -31 + respiro];
-  membro(ctx, [8, -53 + respiro], 5.4, cotovelo, 3.9);
+  const ombro: Ponto = [peito[0] + 3, peito[1] - 3];
+  membro(ctx, ombro, 5.4, cotovelo, 3.9);
   membro(ctx, cotovelo, 3.7, mao, 2.7);
   ctx.strokeStyle = "#2f8bff";
   ctx.lineWidth = 2.2;
   ctx.lineJoin = "round";
   ctx.beginPath();
-  ctx.moveTo(-4, -52 + respiro);
-  ctx.lineTo(6, -47 + respiro);
-  ctx.lineTo(11, -53 + respiro);
+  ctx.moveTo(peito[0] - 9, peito[1] - 2);
+  ctx.lineTo(peito[0] + 1, peito[1] + 3);
+  ctx.lineTo(peito[0] + 6, peito[1] - 3);
   ctx.lineTo(...cotovelo);
   ctx.lineTo(...mao);
   ctx.stroke();
-  bastao(mao, [47, -8 + respiro]);
+  bastao(mao, p(47, -8 + r, 55, -68));
 }
 
-/** De pé, casaco ao vento e espada fincada no chão. */
-function cacador(ctx: Ctx, t: number) {
+/** De pé, casaco ao vento e espada fincada no chão. No ar, a espada sobe e o casaco abre. */
+function cacador(ctx: Ctx, t: number, ar: number) {
   const cor = CORES.vermelha;
-  const vento = (i: number) => Math.sin(t * 2.4 - i * 0.75) * (2 + i * 1.15);
+  const p = (x: number, y: number, ax: number, ay: number) => entre([x, y], [ax, ay], ar);
+  const vento = (i: number) => Math.sin(t * (2.4 + ar * 5) - i * 0.75) * (2 + i * 1.15);
   const aba = (lado: number, comprimento: number, largura: number, tom: string) => {
+    const sobe = ar * 44;
     ctx.fillStyle = tom;
     ctx.beginPath();
-    ctx.moveTo(-10 * 1, -54);
+    ctx.moveTo(-10, -54);
     for (let i = 0; i <= 8; i++) {
       const k = i / 8;
-      ctx.lineTo(-10 - k * comprimento, -54 + k * largura + vento(i) * 0.7 + lado);
+      ctx.lineTo(-10 - k * comprimento, -54 + k * largura + vento(i) * 0.7 + lado - k * k * sobe);
     }
     // barra rasgada
     for (let i = 0; i <= 4; i++) {
       const k = 1 - i / 4;
       const x = -4 - k * comprimento * 0.86;
-      ctx.lineTo(x - 3, -20 + k * largura * 0.62 + vento(8 * k) * 0.8 + lado);
-      ctx.lineTo(x + 5, -27 + k * largura * 0.62 + vento(8 * k) * 0.8 + lado);
+      const y = k * largura * 0.62 + vento(8 * k) * 0.8 + lado - (0.25 + k * 0.75) * sobe * 0.8;
+      ctx.lineTo(x - 3, -20 + y);
+      ctx.lineTo(x + 5, -27 + y);
     }
-    ctx.lineTo(9, -14);
+    ctx.lineTo(9, -14 - sobe * 0.4);
     ctx.lineTo(9, -54);
     ctx.closePath();
     ctx.fill();
@@ -112,13 +135,17 @@ function cacador(ctx: Ctx, t: number) {
   aba(4, 46, 24, cor.tinta);
 
   ctx.fillStyle = cor.tinta;
-  membro(ctx, [-4, -46], 6, [-9, -23], 4.6);
-  membro(ctx, [-9, -23], 4.6, [-13, -3], 3.4);
-  poligono(ctx, [[-17, -5], [-9, -5], [-7, 0], [-21, 0]]);
-  membro(ctx, [4, -46], 6, [9, -24], 4.6);
-  membro(ctx, [9, -24], 4.6, [11, -3], 3.4);
-  poligono(ctx, [[7, -5], [15, -5], [22, 0], [7, 0]]);
-  poligono(ctx, [[-14, -80], [14, -80], [16, -72], [9, -50], [11, -26], [3, -34], [-4, -26], [-10, -28], [-9, -50], [-16, -72]]);
+  const joelhoE = p(-9, -23, -13, -32);
+  const peE = p(-13, -3, -24, -17);
+  const joelhoD = p(9, -24, 16, -38);
+  const peD = p(11, -3, 13, -16);
+  membro(ctx, [-4, -46], 6, joelhoE, 4.6);
+  membro(ctx, joelhoE, 4.6, peE, 3.4);
+  pe(ctx, peE, ar * 0.9, [[-4, -2], [4, -2], [6, 3], [-8, 3]]);
+  membro(ctx, [4, -46], 6, joelhoD, 4.6);
+  membro(ctx, joelhoD, 4.6, peD, 3.4);
+  pe(ctx, peD, ar * 0.5, [[-4, -2], [4, -2], [11, 3], [-4, 3]]);
+  poligono(ctx, [[-14, -80], [14, -80], [16, -72], [9, -50], [11, -26 - ar * 14], [3, -34 - ar * 6], [-4, -26 - ar * 14], [-10, -28 - ar * 14], [-9, -50], [-16, -72]]);
   // gola alta
   poligono(ctx, [[-9, -78], [-7, -90], [0, -82], [7, -90], [9, -78]]);
   ctx.beginPath();
@@ -147,23 +174,30 @@ function cacador(ctx: Ctx, t: number) {
   ctx.fill();
   ctx.fillStyle = cor.tinta;
   // braço da cintura e braço da espada
-  membro(ctx, [-13, -76], 4.8, [-22, -62], 3.8);
-  membro(ctx, [-22, -62], 3.8, [-10, -52], 2.8);
-  membro(ctx, [13, -76], 4.8, [22, -62], 3.8);
-  membro(ctx, [22, -62], 3.8, [29, -53], 2.8);
-  // espada
-  poligono(ctx, [[25.5, -46], [32.5, -46], [32.5, -7], [29, 1], [25.5, -7]]);
-  poligono(ctx, [[17, -50], [22, -47], [36, -47], [41, -50], [38, -43], [20, -43]]);
-  ctx.fillRect(27.6, -62, 2.8, 16);
+  const cotoveloE = p(-22, -62, -25, -70);
+  const cotoveloD = p(22, -62, 25, -82);
+  const mao = p(29, -53, 30, -96);
+  membro(ctx, [-13, -76], 4.8, cotoveloE, 3.8);
+  membro(ctx, cotoveloE, 3.8, p(-10, -52, -36, -62), 2.8);
+  membro(ctx, [13, -76], 4.8, cotoveloD, 3.8);
+  membro(ctx, cotoveloD, 3.8, mao, 2.8);
+  // espada, desenhada a partir da mão
+  ctx.save();
+  ctx.translate(...mao);
+  ctx.rotate(ar * 3.9);
+  poligono(ctx, [[-3.5, 7], [3.5, 7], [3.5, 46], [0, 54], [-3.5, 46]]);
+  poligono(ctx, [[-12, 3], [-7, 6], [7, 6], [12, 3], [9, 10], [-9, 10]]);
+  ctx.fillRect(-1.4, -9, 2.8, 16);
   ctx.beginPath();
-  ctx.arc(29, -63, 2.6, 0, Math.PI * 2);
+  ctx.arc(0, -10, 2.6, 0, Math.PI * 2);
   ctx.fill();
   ctx.strokeStyle = cor.brilho;
   ctx.lineWidth = 0.9;
   ctx.beginPath();
-  ctx.moveTo(32, -43);
-  ctx.lineTo(32, -8);
+  ctx.moveTo(3, 10);
+  ctx.lineTo(3, 45);
   ctx.stroke();
+  ctx.restore();
 }
 
 /** Beirada onde a figura fica: laje de prédio ou parapeito gótico. */
@@ -192,10 +226,16 @@ export function pintarBeirada(ctx: Ctx, p: Postura, x: number, y: number, e: num
   }
 }
 
-export function pintarFigura(ctx: Ctx, p: Postura, x: number, y: number, e: number, t: number) {
+/** `ar` vai de 0 (parado) a 1 (no ar); `giro` roda o corpo em torno do quadril. */
+export function pintarFigura(ctx: Ctx, p: Postura, x: number, y: number, e: number, t: number, ar = 0, giro = 0) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(e, e);
-  (p === "azul" ? vigilante : cacador)(ctx, t);
+  if (giro) {
+    ctx.translate(0, -42);
+    ctx.rotate(giro);
+    ctx.translate(0, 42);
+  }
+  (p === "azul" ? vigilante : cacador)(ctx, t, ar);
   ctx.restore();
 }
