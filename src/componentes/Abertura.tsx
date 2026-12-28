@@ -1,12 +1,11 @@
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef, type PointerEvent, type RefObject } from "react";
 import { Cena } from "../cena/Cena";
 import type { Postura } from "../cena/cenario";
 
-type Props = { postura: Postura; aoCortar: () => void };
+type Props = { cena: RefObject<Cena | null>; postura: Postura; aoCortar: () => void };
 
-export function Abertura({ postura, aoCortar }: Props) {
+export function Abertura({ cena, postura, aoCortar }: Props) {
   const tela = useRef<HTMLCanvasElement>(null);
-  const cena = useRef<Cena | null>(null);
   const arrastando = useRef(false);
 
   useEffect(() => {
@@ -20,10 +19,11 @@ export function Abertura({ postura, aoCortar }: Props) {
     return () => {
       vigia.disconnect();
       c.destruir();
+      cena.current = null;
     };
-  }, []);
+  }, [cena]);
 
-  useEffect(() => cena.current?.trocar(postura), [postura]);
+  useEffect(() => cena.current?.trocar(postura), [cena, postura]);
 
   const posicao = (e: PointerEvent) => {
     const caixa = tela.current!.getBoundingClientRect();

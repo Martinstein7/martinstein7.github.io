@@ -20,6 +20,7 @@ export class Cena {
   private olhar = { x: 0, y: 0 };
   private rastro: { x: number; y: number }[] = [];
   private cortes: Corte[] = [];
+  private comFigura = true;
   private pedido = 0;
   private observador: ResizeObserver;
 
@@ -65,6 +66,20 @@ export class Cena {
     this.postura = p;
     this.cortes = [];
     this.preparar();
+    this.desenhar(performance.now());
+  }
+
+  /** Onde a figura está agora, em coordenadas da janela. */
+  figura() {
+    const caixa = this.tela.getBoundingClientRect();
+    const { x, y, e } = this.pose;
+    return { x: caixa.left + x - this.olhar.x * 34, y: caixa.top + y, e };
+  }
+
+  /** Some com a figura enquanto ela acompanha a página fora do cenário. */
+  mostrarFigura(sim: boolean) {
+    if (sim === this.comFigura) return;
+    this.comFigura = sim;
     this.desenhar(performance.now());
   }
 
@@ -143,7 +158,7 @@ export class Cena {
     const { x, y, e } = this.pose;
     const px = x - this.olhar.x * 34;
     pintarBeirada(q, this.postura, px, y, e, l, a);
-    pintarFigura(q, this.postura, px, y, e, t);
+    if (this.comFigura) pintarFigura(q, this.postura, px, y, e, t);
 
     const ctx = this.ctx;
     ctx.setTransform(1, 0, 0, 1, 0, 0);

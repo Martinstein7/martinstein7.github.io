@@ -148,6 +148,10 @@ h1 span { display: block; }
 .contato { background: var(--ceu); padding: clamp(5rem, 14vh, 9rem) clamp(1.25rem, 5vw, 5rem) clamp(7rem, 18vh, 10rem); }
 .contato p { margin-top: 1.5rem; font-size: 1.2rem; max-width: 34rem; }
 
+/* Personagem que acompanha a página */
+.companheiro { position: fixed; z-index: 7; pointer-events: none; }
+.companheiro[hidden] { display: none; }
+
 /* Nota de estilo */
 .estilo { position: fixed; z-index: 6; right: clamp(0.75rem, 2vw, 2rem); bottom: clamp(0.75rem, 2vw, 1.5rem); }
 .estilo button { display: flex; align-items: center; gap: 0.8rem; min-height: 56px; padding: 0.3rem 1.5rem 0.3rem 1.2rem; background: var(--tinta); color: var(--papel); clip-path: var(--recorte); }
