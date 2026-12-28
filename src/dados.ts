@@ -1,5 +1,5 @@
 export type Projeto = {
-  id: "ktalents" | "trilho" | "portal" | "atmus";
+  id: "ktalents" | "trilho" | "janela" | "portal" | "prumo" | "atmus" | "cidadela";
   nome: string;
   frase: string;
   resumo: string;
@@ -38,6 +38,19 @@ export const PROJETOS: Projeto[] = [
     link: "https://github.com/Martinstein7/trilho",
   },
   {
+    id: "janela",
+    nome: "Janela",
+    frase: "Viagens e eventos, do plano ao embarque.",
+    resumo: "App de desktop em que cada viagem é uma janela de avião. A persiana sobe conforme você resolve as pendências e revela a vista.",
+    pontos: ["Checklists, reservas, orçamento e roteiro em PDF", "Clima e câmbio do destino", "Sincroniza com o Google Agenda"],
+    stack: ["TypeScript", "React", "Electron", "SQLite"],
+    telas: [
+      { src: "/previas/janela-1.webp", legenda: "Próximas viagens" },
+      { src: "/previas/janela-2.webp", legenda: "Uma viagem" },
+    ],
+    aviso: "O código é privado por enquanto.",
+  },
+  {
     id: "portal",
     nome: "Portal de Ativos",
     frase: "Inventário de TI com histórico.",
@@ -50,6 +63,16 @@ export const PROJETOS: Projeto[] = [
     link: "https://github.com/Martinstein7/portal-ativos",
   },
   {
+    id: "prumo",
+    nome: "Prumo",
+    frase: "Documentos em dia para a construção civil.",
+    resumo: "Plataforma para empreiteiras controlarem colaboradores, documentos e validades, com aviso antes de cada vencimento.",
+    pontos: ["Separa um PDF com vários documentos, um por tipo", "Frequência, justificativas e relatório mensal", "Orçamentos e fichas gerados em PDF"],
+    stack: ["Python", "FastAPI", "TypeScript"],
+    telas: [{ src: "/previas/prumo-1.webp", legenda: "Painel de vencimentos" }],
+    aviso: "O código é privado por enquanto.",
+  },
+  {
     id: "atmus",
     nome: "Atmus",
     frase: "Do clima em texto à playlist.",
@@ -60,6 +83,15 @@ export const PROJETOS: Projeto[] = [
       { src: "/previas/atmus-1.webp", legenda: "Pedido de uma playlist" },
     ],
     link: "https://github.com/Martinstein7/atmus-music",
+  },
+  {
+    id: "cidadela",
+    nome: "Iron Citadel",
+    frase: "Fuja da fortaleza, em grupo, no Roblox.",
+    resumo: "Obby multiplayer de 18 fases: os jogadores escapam juntos da cidadela do Emperor Vorax, com portas que só abrem em dupla.",
+    pontos: ["Eventos do vilão a cada quatro minutos", "Final na sala do trono, com ranking", "Progresso salvo e checkpoints em sequência"],
+    stack: ["Luau", "Roblox Studio", "Rojo"],
+    aviso: "Em desenvolvimento, com código privado.",
   },
 ];
 

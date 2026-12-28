@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PROJETOS, type Projeto } from "../dados";
 import type { Feito } from "./Estilo";
+import { Cidadela } from "./Cidadela";
 import { Previa } from "./Previa";
 
 export function Projetos({ aoAbrir }: { aoAbrir: (id: Feito) => void }) {
@@ -33,7 +34,7 @@ export function Projetos({ aoAbrir }: { aoAbrir: (id: Feito) => void }) {
               <div className="projeto-detalhe" id={`detalhe-${p.id}`} inert={!ativo}>
                 <div className="projeto-dobra">
                   <div className="projeto-miolo">
-                    {p.telas && <Previa nome={p.nome} telas={p.telas} />}
+                    {p.telas ? <Previa nome={p.nome} telas={p.telas} /> : <Cidadela />}
                     <div>
                       <p className="projeto-resumo">{p.resumo}</p>
                       <ul>
