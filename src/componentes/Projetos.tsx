@@ -50,6 +50,14 @@ export function Projetos({ aoAbrir }: { aoAbrir: (id: Feito) => void }) {
                       {p.aviso && <p className="aviso">{p.aviso}</p>}
                     </div>
                   </div>
+                  <div className="projeto-historia">
+                    {p.detalhes.map((d) => (
+                      <section key={d.titulo}>
+                        <h4>{d.titulo}</h4>
+                        <p>{d.texto}</p>
+                      </section>
+                    ))}
+                  </div>
                 </div>
               </div>
             </li>
