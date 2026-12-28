@@ -25,8 +25,6 @@ export function Estilo({ feitos }: { feitos: ReadonlySet<Feito> }) {
   const [nota, nome] = NOTAS[feitos.size];
   const completo = feitos.size === DESAFIOS.length;
 
-  if (feitos.size === 0) return null;
-
   return (
     <aside className="estilo" aria-label="Nota de estilo">
       {aberto && (
