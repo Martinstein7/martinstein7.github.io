@@ -173,7 +173,7 @@ function asaNoturna(ctx: Ctx, t: number, ar: number) {
 function dante(ctx: Ctx, t: number, ar: number) {
   const cor = CORES.vermelha;
   const p = (x: number, y: number, ax: number, ay: number) => entre([x, y], [ax, ay], ar);
-  const vento = (i: number) => Math.sin(t * (2.4 + ar * 5) - i * 0.75) * (2 + i * 1.15);
+  const vento = (i: number) => Math.sin(t * 3.2 - i * 0.75) * (2 + i * 1.15) * (1 + ar * 0.5);
   const aba = (lado: number, comprimento: number, largura: number, tom: string) => {
     const sobe = ar * 44;
     ctx.fillStyle = tom;
@@ -260,7 +260,7 @@ function dante(ctx: Ctx, t: number, ar: number) {
   membro(ctx, cotoveloE, 3.8, maoE, 2.8);
   ctx.save();
   ctx.translate(...maoE);
-  ctx.rotate(ar === 0 ? 0.95 : -0.18);
+  ctx.rotate(0.95 - ar * 1.13);
   ctx.fillStyle = cor.tinta;
   ctx.fillRect(-2, -1, 4.5, 7);
   ctx.fillStyle = "#f4efe8";
