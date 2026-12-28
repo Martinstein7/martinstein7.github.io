@@ -1,41 +1,62 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Postura } from "../cena/cenario";
+import { Carregando } from "./Carregando";
 import { RostoAsaNoturna, RostoDante } from "./Rostos";
 
 type Props = { aoEscolher: (p: Postura) => void };
 
-const ESPERA_MINIMA = 1100;
-const ESPERA_MAXIMA = 3000;
+const ESPERA_MINIMA = 2600;
+const ESPERA_REVER = 700;
+const ESPERA_MAXIMA = 10000;
+const RESPIRO = 260;
 const SAIDA = 420;
 
-const dormir = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
+let jaCarregou = false;
 
-/** Tela de entrada: o corte se desenha enquanto as fontes carregam e vira a divisa entre os dois rostos. */
+/** Tela de entrada: o corte desce com o carregamento e vira a divisa entre os dois rostos. */
 export function Escolha({ aoEscolher }: Props) {
   const [fase, setFase] = useState<"carregando" | "escolha" | "saindo">("carregando");
+  const [progresso, setProgresso] = useState(0);
   const [lado, setLado] = useState<Postura | null>(null);
   const azul = useRef<HTMLButtonElement>(null);
   const vermelha = useRef<HTMLButtonElement>(null);
   const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
-    let vivo = true;
-    const fontes = Promise.all([document.fonts.load('800 40px "Big Shoulders Variable"'), document.fonts.load('700 40px "Grenze Gotisch Variable"')]).catch(() => {});
-    const imagens = Promise.all(
-      ["/personagens/asa-noturna.png", "/personagens/dante.png"].map(
-        (src) =>
-          new Promise<void>((ok) => {
-            const img = new Image();
-            img.onload = () => ok();
-            img.onerror = () => ok();
-            img.src = src;
-          }),
-      ),
-    );
-    const pronto = Promise.all([fontes, imagens, dormir(semMovimento ? 0 : ESPERA_MINIMA)]);
-    Promise.race([pronto, dormir(ESPERA_MAXIMA)]).then(() => vivo && setFase("escolha"));
+    const itens: Promise<unknown>[] = [
+      document.fonts.load('800 40px "Big Shoulders Variable"'),
+      document.fonts.load('700 40px "Grenze Gotisch Variable"'),
+      ...["/personagens/asa-noturna.png", "/personagens/dante.png"].map((src) => {
+        const img = new Image();
+        img.src = src;
+        return img.decode();
+      }),
+    ];
+    let prontos = 0;
+    // Um arquivo que falhar conta como pronto: a escolha funciona sem ele.
+    itens.forEach((item) => item.catch(() => {}).then(() => prontos++));
+
+    const inicio = performance.now();
+    const minima = semMovimento ? 0 : jaCarregou ? ESPERA_REVER : ESPERA_MINIMA;
+    let pedido = 0;
+    let espera = 0;
+    // O número mostra o que estiver mais atrasado: os arquivos ou o tempo da abertura.
+    const passo = () => {
+      const passou = performance.now() - inicio;
+      const arquivos = passou > ESPERA_MAXIMA ? 1 : prontos / itens.length;
+      const k = Math.min(arquivos, minima ? passou / minima : 1);
+      setProgresso((antes) => Math.max(antes, Math.floor(k * 100)));
+      if (k < 1) {
+        pedido = requestAnimationFrame(passo);
+        return;
+      }
+      jaCarregou = true;
+      espera = setTimeout(() => setFase((f) => (f === "carregando" ? "escolha" : f)), semMovimento ? 0 : RESPIRO);
+    };
+    pedido = requestAnimationFrame(passo);
     return () => {
-      vivo = false;
+      cancelAnimationFrame(pedido);
+      clearTimeout(espera);
     };
   }, [semMovimento]);
 
@@ -72,7 +93,8 @@ export function Escolha({ aoEscolher }: Props) {
   );
 
   return (
-    <div className="escolha" role="dialog" aria-modal="true" aria-labelledby="titulo-escolha" data-fase={fase} data-lado={lado ?? undefined}>
+    <div className="escolha" role="dialog" aria-modal="true" aria-labelledby="titulo-escolha" data-fase={fase} data-lado={lado ?? undefined} style={{ "--carga": `${progresso}%` } as CSSProperties}>
+      <Carregando progresso={progresso} ativo={fase === "carregando"} />
       <div className="lados">
         <div className="lado lado-azul">
           <RostoAsaNoturna />
