@@ -22,8 +22,10 @@ const DESAFIOS: { id: Feito; texto: string }[] = [
 /** Nota de estilo da visita: sobe conforme a pessoa explora o site. */
 export function Estilo({ feitos }: { feitos: ReadonlySet<Feito> }) {
   const [aberto, setAberto] = useState(false);
-  const [nota, nome] = NOTAS[feitos.size];
   const completo = feitos.size === DESAFIOS.length;
+  // SSS só com tudo feito, seja qual for o número de projetos.
+  const posicao = Math.ceil((feitos.size / DESAFIOS.length) * (NOTAS.length - 1));
+  const [nota, nome] = NOTAS[completo ? NOTAS.length - 1 : Math.min(NOTAS.length - 2, posicao)];
 
   return (
     <aside className="estilo" aria-label="Nota de estilo">
