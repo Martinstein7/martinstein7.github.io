@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Postura } from "../cena/cenario";
-import { RostoCacador, RostoVigilante } from "./Rostos";
+import { RostoAsaNoturna, RostoDante } from "./Rostos";
 
 type Props = { aoEscolher: (p: Postura) => void };
 
@@ -21,7 +21,18 @@ export function Escolha({ aoEscolher }: Props) {
   useEffect(() => {
     let vivo = true;
     const fontes = Promise.all([document.fonts.load('800 40px "Big Shoulders Variable"'), document.fonts.load('700 40px "Grenze Gotisch Variable"')]).catch(() => {});
-    const pronto = Promise.all([fontes, dormir(semMovimento ? 0 : ESPERA_MINIMA)]);
+    const imagens = Promise.all(
+      ["/personagens/asa-noturna.png", "/personagens/dante.png"].map(
+        (src) =>
+          new Promise<void>((ok) => {
+            const img = new Image();
+            img.onload = () => ok();
+            img.onerror = () => ok();
+            img.src = src;
+          }),
+      ),
+    );
+    const pronto = Promise.all([fontes, imagens, dormir(semMovimento ? 0 : ESPERA_MINIMA)]);
     Promise.race([pronto, dormir(ESPERA_MAXIMA)]).then(() => vivo && setFase("escolha"));
     return () => {
       vivo = false;
@@ -45,7 +56,7 @@ export function Escolha({ aoEscolher }: Props) {
     setTimeout(() => aoEscolher(p), semMovimento ? 0 : SAIDA);
   };
 
-  const opcao = (p: Postura, ref: typeof azul, nome: string, frase: string) => (
+  const opcao = (p: Postura, ref: typeof azul, nome: string) => (
     <button
       ref={ref}
       type="button"
@@ -57,7 +68,6 @@ export function Escolha({ aoEscolher }: Props) {
       onBlur={() => fase === "escolha" && setLado(null)}
     >
       <strong>{nome}</strong>
-      <span>{frase}</span>
     </button>
   );
 
@@ -65,18 +75,18 @@ export function Escolha({ aoEscolher }: Props) {
     <div className="escolha" role="dialog" aria-modal="true" aria-labelledby="titulo-escolha" data-fase={fase} data-lado={lado ?? undefined}>
       <div className="lados">
         <div className="lado lado-azul">
-          <RostoVigilante />
+          <RostoAsaNoturna />
         </div>
         <div className="lado lado-vermelho">
-          <RostoCacador />
+          <RostoDante />
         </div>
         <div className="divisa" />
       </div>
       <div className="opcoes" inert={fase === "carregando"}>
-        {opcao("azul", azul, "Vigilante", "Precisão e silêncio")}
-        {opcao("vermelha", vermelha, "Caçador", "Peso e atitude")}
+        {opcao("azul", azul, "Azul")}
+        {opcao("vermelha", vermelha, "Vermelho")}
       </div>
-      <h2 id="titulo-escolha">Escolha sua postura</h2>
+      <h2 id="titulo-escolha">Escolha seu estilo</h2>
       <button type="button" className="pular-escolha" onClick={() => escolher(document.documentElement.dataset.postura as Postura)}>
         Pular
       </button>

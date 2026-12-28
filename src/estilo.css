@@ -65,7 +65,7 @@ h2 { line-height: calc(var(--altura) + 0.06); font-size: calc(clamp(3rem, 8vw, 6
 .lado { position: absolute; inset: 0; }
 .lado-azul { background: #0b2f86; }
 .lado-vermelho { background: #a81722; clip-path: polygon(calc(var(--corte) + var(--inclina)) 0, 100% 0, 100% 100%, calc(var(--corte) - var(--inclina)) 100%); }
-.lado svg { position: absolute; left: 50%; bottom: 0; height: min(94%, 135vw); aspect-ratio: 400 / 560; transform: translateX(-50%); overflow: visible; }
+.lado .rosto { position: absolute; left: 50%; bottom: 0; height: min(96%, 135vw); width: auto; max-width: none; transform: translateX(-50%); user-select: none; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%); }
 .divisa { position: absolute; inset: 0; background: #fffaf0; clip-path: polygon(calc(var(--corte) + var(--inclina) - 3px) 0, calc(var(--corte) + var(--inclina) + 3px) 0, calc(var(--corte) - var(--inclina) + 3px) 100%, calc(var(--corte) - var(--inclina) - 3px) 100%); }
 .escolha[data-fase="carregando"] .lado { visibility: hidden; }
 .escolha[data-fase="carregando"] .divisa { animation: carregar 1.05s cubic-bezier(0.5, 0, 0.3, 1) both; mask: linear-gradient(#000 0 0) top / 100% 100% no-repeat; }
@@ -73,7 +73,7 @@ h2 { line-height: calc(var(--altura) + 0.06); font-size: calc(clamp(3rem, 8vw, 6
 .opcoes { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
 .opcao { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(1.25rem, 4vw, 4rem); text-align: left; }
 .opcao-vermelha { text-align: right; }
-.opcao strong { font-size: clamp(2.2rem, 6.2vw, 6.5rem); line-height: 0.95; }
+.opcao strong { font-size: clamp(2.4rem, 6.2vw, 6.5rem); line-height: 0.95; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35); }
 .opcao-azul strong { font-family: "Big Shoulders Variable", sans-serif; font-weight: 850; text-transform: uppercase; }
 .opcao-vermelha strong { font-family: "Grenze Gotisch Variable", serif; font-weight: 700; }
 .opcao span { margin-top: 0.4rem; font-size: 1.15rem; font-weight: 600; }
@@ -237,7 +237,7 @@ h1 span { display: block; }
 
 @media (max-width: 760px) {
   .escolha { --inclina: 5%; }
-  .lado svg { bottom: 17%; height: min(76%, 150vw); }
+  .lado .rosto { bottom: 0; height: min(88%, 145vw); }
   .opcao span { font-size: 1rem; }
   .troca span { display: none; }
   .troca { padding: 0.35rem 1rem; }
