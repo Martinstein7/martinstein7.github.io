@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Postura } from "../cena/cenario";
 import { Carregando } from "./Carregando";
+import { Cartela } from "./Cartela";
 import { RostoAsaNoturna, RostoDante } from "./Rostos";
 
 type Props = { aoEscolher: (p: Postura) => void };
@@ -13,7 +14,7 @@ const SAIDA = 420;
 
 let jaCarregou = false;
 
-/** Tela de entrada: o corte desce com o carregamento e vira a divisa entre os dois rostos. */
+/** Tela de entrada: depois da cartela com o nome, o corte desce com o carregamento e vira a divisa entre os dois rostos. */
 export function Escolha({ aoEscolher }: Props) {
   const [fase, setFase] = useState<"carregando" | "escolha" | "saindo">("carregando");
   const [progresso, setProgresso] = useState(0);
@@ -22,7 +23,12 @@ export function Escolha({ aoEscolher }: Props) {
   const vermelha = useRef<HTMLButtonElement>(null);
   const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const [cartela, setCartela] = useState(!semMovimento && !jaCarregou);
+  const arquivos = useRef(0);
+
+  // Os arquivos já vão carregando por trás da cartela.
   useEffect(() => {
+    let vivo = true;
     const itens: Promise<unknown>[] = [
       document.fonts.load('800 40px "Big Shoulders Variable"'),
       document.fonts.load('700 40px "Grenze Gotisch Variable"'),
@@ -34,8 +40,18 @@ export function Escolha({ aoEscolher }: Props) {
     ];
     let prontos = 0;
     // Um arquivo que falhar conta como pronto: a escolha funciona sem ele.
-    itens.forEach((item) => item.catch(() => {}).then(() => prontos++));
+    itens.forEach((item) =>
+      item.catch(() => {}).then(() => {
+        if (vivo) arquivos.current = ++prontos / itens.length;
+      }),
+    );
+    return () => {
+      vivo = false;
+    };
+  }, []);
 
+  useEffect(() => {
+    if (cartela) return;
     const inicio = performance.now();
     const minima = semMovimento ? 0 : jaCarregou ? ESPERA_REVER : ESPERA_MINIMA;
     let pedido = 0;
@@ -43,8 +59,8 @@ export function Escolha({ aoEscolher }: Props) {
     // O número mostra o que estiver mais atrasado: os arquivos ou o tempo da abertura.
     const passo = () => {
       const passou = performance.now() - inicio;
-      const arquivos = passou > ESPERA_MAXIMA ? 1 : prontos / itens.length;
-      const k = Math.min(arquivos, minima ? passou / minima : 1);
+      const carregados = passou > ESPERA_MAXIMA ? 1 : arquivos.current;
+      const k = Math.min(carregados, minima ? passou / minima : 1);
       setProgresso((antes) => Math.max(antes, Math.floor(k * 100)));
       if (k < 1) {
         pedido = requestAnimationFrame(passo);
@@ -58,7 +74,7 @@ export function Escolha({ aoEscolher }: Props) {
       cancelAnimationFrame(pedido);
       clearTimeout(espera);
     };
-  }, [semMovimento]);
+  }, [semMovimento, cartela]);
 
   useEffect(() => {
     if (fase !== "escolha") return;
@@ -108,6 +124,7 @@ export function Escolha({ aoEscolher }: Props) {
         {opcao("azul", azul, "Azul")}
         {opcao("vermelha", vermelha, "Vermelho")}
       </div>
+      {cartela && <Cartela aoTerminar={() => setCartela(false)} />}
       <h2 id="titulo-escolha">Escolha seu estilo</h2>
       <button type="button" className="pular-escolha" onClick={() => escolher(document.documentElement.dataset.postura as Postura)}>
         Pular

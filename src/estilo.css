@@ -69,6 +69,15 @@ h2 { line-height: calc(var(--altura) + 0.06); font-size: calc(clamp(3rem, 8vw, 6
 .divisa { position: absolute; inset: 0; background: #fffaf0; clip-path: polygon(calc(var(--corte) + var(--inclina) - 3px) 0, calc(var(--corte) + var(--inclina) + 3px) 0, calc(var(--corte) - var(--inclina) + 3px) 100%, calc(var(--corte) - var(--inclina) - 3px) 100%); }
 .escolha[data-fase="carregando"] .lado { visibility: hidden; }
 .escolha[data-fase="carregando"] .divisa { mask: linear-gradient(#000 0 0) top / 100% var(--carga) no-repeat; }
+.cartela { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: clamp(1rem, 2.5vw, 2rem); padding: 1.25rem; background: #000; text-align: center; }
+.cartela p { opacity: 0; }
+.cartela-nome { font: 500 clamp(2.5rem, 8.4vw, 8rem) / 1.05 "Big Shoulders Variable", sans-serif; text-transform: uppercase; letter-spacing: 0.16em; margin-right: -0.16em; }
+.cartela-papel { font-size: clamp(1.05rem, 1.7vw, 1.5rem); color: #b9c0cf; }
+.cartela[data-pronta="true"] { animation: cartela-sai 0.7s 4.7s ease-in-out both; }
+.cartela[data-pronta="true"] p { animation: credito 4.2s 0.4s linear both; }
+.cartela[data-pronta="true"] .cartela-papel { animation-duration: 3.3s; animation-delay: 1.3s; }
+@keyframes credito { 0% { opacity: 0; filter: blur(8px); transform: scale(0.95); } 38% { opacity: 1; filter: blur(0); } 74% { opacity: 1; filter: blur(0); } 100% { opacity: 0; filter: blur(6px); transform: scale(1.04); } }
+@keyframes cartela-sai { to { opacity: 0; } }
 .carregando { position: absolute; inset: 0; transition: visibility 0s 0.6s; }
 .escolha:not([data-fase="carregando"]) .carregando { visibility: hidden; }
 .carregando canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
