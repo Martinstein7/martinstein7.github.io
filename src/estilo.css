@@ -52,6 +52,39 @@ h2 { line-height: calc(var(--altura) + 0.06); font-size: calc(clamp(3rem, 8vw, 6
 .pular { position: fixed; z-index: 30; top: 0; left: 0; padding: 0.8rem 1.2rem; background: var(--papel); color: var(--tinta); transform: translateY(-110%); }
 .pular:focus { transform: none; }
 
+/* Tela de escolha */
+@property --corte { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.travada { overflow: hidden; }
+.escolha { --corte: 50%; --inclina: 3%; position: fixed; inset: 0; z-index: 40; overflow: hidden; background: #040d26; color: #f7f3ec; transition: --corte 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.escolha[data-lado="azul"] { --corte: 64%; }
+.escolha[data-lado="vermelha"] { --corte: 36%; }
+.escolha[data-fase="saindo"][data-lado="azul"] { --corte: 106%; }
+.escolha[data-fase="saindo"][data-lado="vermelha"] { --corte: -6%; }
+.lados { position: absolute; inset: 0; transition: clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1); clip-path: polygon(-10% 0, 110% 0, 110% 100%, -10% 100%); }
+.escolha[data-fase="carregando"] .lados { clip-path: polygon(calc(50% + var(--inclina) - 4px) 0, calc(50% + var(--inclina) + 4px) 0, calc(50% - var(--inclina) + 4px) 100%, calc(50% - var(--inclina) - 4px) 100%); }
+.lado { position: absolute; inset: 0; }
+.lado-azul { background: #0b2f86; }
+.lado-vermelho { background: #a81722; clip-path: polygon(calc(var(--corte) + var(--inclina)) 0, 100% 0, 100% 100%, calc(var(--corte) - var(--inclina)) 100%); }
+.lado svg { position: absolute; left: 50%; bottom: 0; height: min(94%, 135vw); aspect-ratio: 400 / 560; transform: translateX(-50%); overflow: visible; }
+.divisa { position: absolute; inset: 0; background: #fffaf0; clip-path: polygon(calc(var(--corte) + var(--inclina) - 3px) 0, calc(var(--corte) + var(--inclina) + 3px) 0, calc(var(--corte) - var(--inclina) + 3px) 100%, calc(var(--corte) - var(--inclina) - 3px) 100%); }
+.escolha[data-fase="carregando"] .lado { visibility: hidden; }
+.escolha[data-fase="carregando"] .divisa { animation: carregar 1.05s cubic-bezier(0.5, 0, 0.3, 1) both; mask: linear-gradient(#000 0 0) top / 100% 100% no-repeat; }
+@keyframes carregar { from { mask-size: 100% 0%; } }
+.opcoes { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.opcao { display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(1.25rem, 4vw, 4rem); text-align: left; }
+.opcao-vermelha { text-align: right; }
+.opcao strong { font-size: clamp(2.2rem, 6.2vw, 6.5rem); line-height: 0.95; }
+.opcao-azul strong { font-family: "Big Shoulders Variable", sans-serif; font-weight: 850; text-transform: uppercase; }
+.opcao-vermelha strong { font-family: "Grenze Gotisch Variable", serif; font-weight: 700; }
+.opcao span { margin-top: 0.4rem; font-size: 1.15rem; font-weight: 600; }
+.opcao:focus-visible { outline: 0; }
+.opcao:focus-visible strong { text-decoration: underline; text-decoration-thickness: 6px; text-underline-offset: 8px; }
+.escolha h2 { position: absolute; top: clamp(1.1rem, 3vh, 2rem); left: clamp(1.25rem, 4vw, 4rem); font: 650 1.2rem/1.4 "Archivo Variable", sans-serif; text-transform: none; }
+.pular-escolha { position: absolute; top: clamp(0.6rem, 2vh, 1.4rem); right: clamp(0.6rem, 3.2vw, 3.2rem); min-height: 48px; padding: 0 0.9rem; font-weight: 650; text-decoration: underline; text-underline-offset: 5px; }
+.opcoes, .escolha h2 { transition: opacity 0.35s 0.25s; }
+.escolha[data-fase="carregando"] .opcoes, .escolha[data-fase="saindo"] .opcoes, .escolha[data-fase="saindo"] h2 { opacity: 0; transition-delay: 0s; }
+.rever { min-height: 44px; margin-top: 2rem; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+
 /* Cabeçalho */
 .cabecalho { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem clamp(1.25rem, 5vw, 5rem); }
 .cabecalho nav { display: flex; gap: clamp(1rem, 2.5vw, 2.25rem); }
@@ -201,6 +234,9 @@ h1 span { display: block; }
 }
 
 @media (max-width: 760px) {
+  .escolha { --inclina: 5%; }
+  .lado svg { bottom: 17%; height: min(76%, 150vw); }
+  .opcao span { font-size: 1rem; }
   .troca span { display: none; }
   .troca { padding: 0.35rem 1rem; }
   .abertura-texto { right: 1.25rem; max-width: none; top: 5.5rem; bottom: auto; }
