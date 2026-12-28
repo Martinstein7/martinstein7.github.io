@@ -112,20 +112,17 @@ h1 span { display: block; }
 .projeto-miolo li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 1.1rem; height: 3px; background: var(--destaque); transform: rotate(-38deg); }
 .aviso { color: var(--papel); font-weight: 600; }
 
-.ilustracao { width: 100%; max-width: 560px; background: var(--ceu-fundo); }
-.f1 { fill: var(--destaque); }
-.f2 { fill: var(--tinta); }
-.f3 { fill: var(--meio); }
-.t1, .t2 { fill: none; stroke-width: 4; stroke: var(--papel); }
-.t2 { stroke: var(--tinta); }
-.cartao-anda { transform: translate(154px, 98px); }
-.linha-a, .linha-b { fill: none; stroke-width: 12; stroke-linejoin: round; stroke: var(--papel); }
-.linha-b { stroke: var(--meio); }
-.estacao { fill: var(--tinta); stroke: var(--papel); stroke-width: 5; }
-.trem { offset-path: path("M20 70H110L200 160H380"); offset-distance: 46%; }
-.base { fill: var(--papel); }
-.pisca { stroke-width: 7; }
-.barra { transform-box: fill-box; transform-origin: center; }
+.previa { min-width: 0; }
+.previa-tela { display: block; width: 100%; background: var(--tinta); padding: 10px; cursor: zoom-in; }
+.previa-tela:hover { background: var(--destaque); }
+.previa img { display: block; width: 100%; height: auto; }
+.previa-opcoes { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 0.6rem; }
+.previa-opcoes button { min-height: 44px; font-weight: 600; color: var(--suave); }
+.previa-opcoes button:hover { color: var(--papel); }
+.previa-opcoes button[aria-pressed="true"] { color: var(--papel); text-decoration: underline; text-decoration-color: var(--destaque); text-decoration-thickness: 4px; text-underline-offset: 7px; }
+.ampliada { width: min(94vw, 1280px, 135vh); max-width: none; max-height: none; padding: 0; border: 0; background: none; cursor: zoom-out; }
+.ampliada::backdrop { background: var(--tinta); opacity: 0.92; }
+.ampliada .botao { margin-top: 0.8rem; }
 
 /* Sobre */
 .sobre { background: var(--papel); color: var(--tinta); }
@@ -177,17 +174,6 @@ h1 span { display: block; }
   from { clip-path: polygon(50% -60%, 50% -60%, 50% 160%, 50% 160%); clip-path: polygon(110% -20%, 110% -20%, -10% 120%, -10% 120%); }
   to { clip-path: polygon(-60% -20%, 160% -20%, 160% 120%, -60% 120%); }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-aberto="true"] .cartao-anda { animation: anda 4.5s infinite cubic-bezier(0.7, 0, 0.2, 1); }
-  [data-aberto="true"] .trem { animation: trem 6s infinite cubic-bezier(0.6, 0, 0.3, 1); }
-  [data-aberto="true"] .pisca { animation: pisca 1.4s infinite steps(2, jump-none); }
-  [data-aberto="true"] .barra { animation: barra 1.5s infinite alternate ease-in-out; }
-}
-@keyframes anda { 0%, 15% { transform: translate(154px, 98px); } 45%, 80% { transform: translate(278px, 98px); } 100% { transform: translate(154px, 98px); } }
-@keyframes trem { 0% { offset-distance: 8%; } 40%, 55% { offset-distance: 57%; } 100% { offset-distance: 96%; } }
-@keyframes pisca { to { opacity: 0; } }
-@keyframes barra { to { transform: scaleY(0.35); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
