@@ -22,7 +22,7 @@ export function Contato({ aoRever }: { aoRever: () => void }) {
   return (
     <footer className="contato" id="contato">
       <h2>Bora conversar?</h2>
-      <p>Sobre código, projetos ou jogos. Me escreve por e-mail ou me chama no LinkedIn.</p>
+      <p>Sobre código, projetos ou jogos. Me chama no WhatsApp, no LinkedIn ou por e-mail.</p>
       <div className="email">
         <a href={`mailto:${LINKS.email}`}>{LINKS.email}</a>
         <button type="button" onClick={copiar}>
@@ -31,6 +31,7 @@ export function Contato({ aoRever }: { aoRever: () => void }) {
       </div>
       <div className="acoes">
         <a className="botao" href={LINKS.linkedin} target="_blank" rel="noreferrer">Chamar no LinkedIn</a>
+        <a className="botao" href={LINKS.whatsapp} target="_blank" rel="noreferrer">WhatsApp (11) 98901-1585</a>
         <a className="botao botao-vazado" href={LINKS.curriculo} target="_blank" rel="noreferrer">Ver currículo</a>
         <a className="botao botao-vazado" href={LINKS.github} target="_blank" rel="noreferrer">Abrir GitHub</a>
       </div>
