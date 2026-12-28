@@ -204,6 +204,7 @@ export const TRAJETORIA = [
 export const STACK = ["TypeScript", "React", "Node.js", "Java", "Python", "HTML5", "Git"];
 
 export const LINKS = {
+  email: "willianmartinsgomes@gmail.com",
   github: "https://github.com/Martinstein7",
   linkedin: "https://www.linkedin.com/in/willianmartins-dev10/",
   curriculo: "https://github.com/Martinstein7/Martinstein7/blob/main/assets/curriculo-willian-martins.pdf",
