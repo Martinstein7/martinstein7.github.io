@@ -10,7 +10,7 @@ export function Contato({ aoRever }: { aoRever: () => void }) {
         <a className="botao botao-vazado" href={LINKS.curriculo} target="_blank" rel="noreferrer">Ver currículo</a>
         <a className="botao botao-vazado" href={LINKS.github} target="_blank" rel="noreferrer">Abrir GitHub</a>
       </div>
-      <button type="button" className="rever" onClick={aoRever}>Escolher a postura de novo</button>
+      <button type="button" className="rever" onClick={aoRever}>Escolher o estilo de novo</button>
     </footer>
   );
 }

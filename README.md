@@ -1,6 +1,6 @@
 # martinstein7.github.io
 
-Portfólio de Willian Martins. O site tem duas posturas, azul e vermelha, e quem visita troca entre elas.
+Portfólio de Willian Martins. O site tem dois estilos — azul (Asa Noturna) e vermelho (Dante) — e quem visita troca entre eles.
 
 React + TypeScript + Vite. O cenário da abertura é desenhado em canvas, sem imagens.
 

@@ -14,7 +14,7 @@ const NOTAS = [
 ] as const;
 
 const DESAFIOS: { id: Feito; texto: string }[] = [
-  { id: "postura", texto: "Trocar de postura" },
+  { id: "postura", texto: "Trocar de estilo" },
   { id: "corte", texto: "Cortar o cenário" },
   ...PROJETOS.map((p) => ({ id: p.id, texto: `Abrir o ${p.nome}` })),
 ];
