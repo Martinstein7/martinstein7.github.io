@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR" data-postura="azul">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Willian Martins, dev back-end e full stack</title>
+    <meta name="description" content="Portfólio de Willian Martins: sistemas de ponta a ponta com TypeScript, React e Node.js." />
+    <meta property="og:title" content="Willian Martins, dev back-end e full stack" />
+    <meta property="og:description" content="Sistemas de ponta a ponta com TypeScript, React e Node.js." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="theme-color" content="#0b2f86" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Antes do React, para a página não piscar na postura errada.
+      try {
+        if (localStorage.getItem("postura") === "vermelha") document.documentElement.dataset.postura = "vermelha";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
