@@ -16,11 +16,14 @@ export function usePostura() {
     }
   }, [postura]);
 
-  const trocar = useCallback(() => {
+  /** `junto` roda na mesma virada de página, por baixo do corte. */
+  const vestir = useCallback((nova: Postura, junto?: () => void) => {
     const aplicar = () => {
-      const nova = document.documentElement.dataset.postura === "azul" ? "vermelha" : "azul";
       document.documentElement.dataset.postura = nova;
-      flushSync(() => setPostura(nova));
+      flushSync(() => {
+        setPostura(nova);
+        junto?.();
+      });
     };
     const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
     // O corte em si é o CSS de ::view-transition; sem suporte, a troca é direta.
@@ -28,5 +31,7 @@ export function usePostura() {
     else aplicar();
   }, []);
 
-  return { postura, trocar };
+  const trocar = useCallback(() => vestir(document.documentElement.dataset.postura === "azul" ? "vermelha" : "azul"), [vestir]);
+
+  return { postura, trocar, vestir };
 }
