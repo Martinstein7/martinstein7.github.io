@@ -6,11 +6,15 @@ export function Sobre() {
       <div className="sobre-miolo">
         <div className="sobre-texto">
           <h2 id="titulo-sobre">Vejo um problema, construo o sistema</h2>
+          <p>O que eu mais gosto é de desenvolver e de cibersegurança.</p>
           <p>
-            No Klubi, vi processos que davam trabalho demais e, por iniciativa própria, comecei a construir sistemas para resolvê-los. Primeiro veio o
-            Portal de Ativos, depois o Routine Tracker, até chegar ao Ktalents.
+            No Klubi, me apresentaram dois projetos e eu decidi seguir com eles: o Portal de Ativos, que organiza os equipamentos da empresa, e o
+            Ktalents, que cuida do recrutamento.
           </p>
-          <p>Meu foco é back-end e cibersegurança, e gosto de cuidar do projeto inteiro, do banco de dados à tela.</p>
+          <p>
+            Por conta própria, criei o Trilho, para estudar qualquer tema, o Janela, para planejar viagens, e o Atmus, que transforma um clima em
+            playlist.
+          </p>
           <p>
             Fora do trabalho, estou me aventurando em um jogo na Unity com C# e brinco de fazer outro no Roblox. Asa Noturna e Devil May Cry explicam o
             resto do site.

@@ -58,7 +58,7 @@ export function Abertura({ cena, postura, aoCortar }: Props) {
         <h1 id="nome">
           <span>Willian</span> <span>Martins</span>
         </h1>
-        <p>Dev back-end e full stack. Construo sistemas de ponta a ponta, do banco de dados à tela.</p>
+        <p>Dev back-end e full stack. Construo sistemas completos e tenho um pé na cibersegurança.</p>
         <div className="acoes">
           <a className="botao" href="#projetos">Ver projetos</a>
           <button
