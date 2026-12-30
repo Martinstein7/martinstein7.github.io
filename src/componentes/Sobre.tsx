@@ -1,4 +1,4 @@
-import { STACK, TRAJETORIA } from "../dados";
+import { STACK } from "../dados";
 
 export function Sobre() {
   return (
@@ -8,7 +8,7 @@ export function Sobre() {
           <h2 id="titulo-sobre">Vejo um problema, construo o sistema</h2>
           <p>O que eu mais gosto é de desenvolver e de cibersegurança.</p>
           <p>
-            No Klubi, me apresentaram dois projetos e eu decidi seguir com eles: o Portal de Ativos, que organiza os equipamentos da empresa, e o
+            No trabalho, me apresentaram dois projetos e eu decidi seguir com eles: o Portal de Ativos, que organiza os equipamentos da empresa, e o
             Ktalents, que cuida do recrutamento.
           </p>
           <p>
@@ -19,18 +19,17 @@ export function Sobre() {
             Fora do trabalho, estou me aventurando em um jogo na Unity com C# e brinco de fazer outro no Roblox. Asa Noturna e Devil May Cry explicam o
             resto do site.
           </p>
-          <h3>Com o que eu trabalho</h3>
-          <p className="stack">{STACK.join(", ")}</p>
         </div>
-        <ol className="trajetoria" aria-label="Trajetória">
-          {TRAJETORIA.map((t) => (
-            <li key={t.onde}>
-              <strong>{t.onde}</strong>
-              <span>{t.oque}</span>
-              <time>{t.quando}</time>
-            </li>
-          ))}
-        </ol>
+        <div className="sobre-lado">
+          <h3>Com o que eu trabalho</h3>
+          <ul className="tecnologias">
+            {STACK.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+          <h3>Formação</h3>
+          <p>Ciência da Computação na UNIP, até dezembro de 2028</p>
+        </div>
       </div>
     </section>
   );

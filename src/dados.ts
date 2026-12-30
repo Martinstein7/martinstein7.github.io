@@ -37,7 +37,7 @@ export const PROJETOS: Projeto[] = [
       { src: "/previas/ktalents-1.webp", legenda: "Pipeline da vaga" },
       { src: "/previas/ktalents-2.webp", legenda: "Site de vagas" },
     ],
-    aviso: "Sistema interno do Klubi, por isso o código é privado.",
+    aviso: "Sistema interno de uma empresa, por isso o código é privado.",
   },
   {
     id: "trilho",
@@ -192,13 +192,6 @@ export const PROJETOS: Projeto[] = [
     stack: ["Luau", "Roblox Studio", "Rojo"],
     aviso: "Em desenvolvimento, com código privado.",
   },
-];
-
-export const TRAJETORIA = [
-  { quando: "Desde agosto de 2026", onde: "Klubi", oque: "TI e desenvolvimento de sistemas internos" },
-  { quando: "Até dezembro de 2028", onde: "UNIP", oque: "Ciência da Computação" },
-  { quando: "Outubro de 2025", onde: "DXC Technology", oque: "Analista de Infraestrutura" },
-  { quando: "2023", onde: "Correia Revestimentos", oque: "Auxiliar Administrativo" },
 ];
 
 export const STACK = ["TypeScript", "React", "Node.js", "Java", "Python", "HTML5", "Git"];

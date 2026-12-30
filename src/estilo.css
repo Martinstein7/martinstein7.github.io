@@ -40,7 +40,7 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid var(--destaque); outline-offset: 4px; }
 ::selection { background: var(--destaque); color: var(--tinta); }
 
-h1, h2, .projeto-nome, .estilo-nota, .trajetoria strong {
+h1, h2, .projeto-nome, .estilo-nota, .tecnologias {
   font-family: var(--titulo);
   font-weight: var(--peso);
   text-transform: var(--caixa);
@@ -199,16 +199,13 @@ h1 span { display: block; }
 .sobre h2 { color: var(--ceu); }
 .sobre p { max-width: 38rem; margin-top: 1.3rem; font-size: 1.15rem; }
 .sobre h2 + p { margin-top: 2.2rem; }
-.sobre h3 { margin-top: 2.6rem; font-size: 1.15rem; font-weight: 700; }
-.sobre .stack { margin-top: 0.3rem; }
-.trajetoria { align-self: end; }
-.trajetoria li { position: relative; padding: 0 0 2.4rem 2.2rem; }
-.trajetoria li::before { content: ""; position: absolute; left: 0; top: 0.35rem; width: 14px; height: 14px; background: var(--ceu); transform: rotate(45deg); }
-.trajetoria li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 1.6rem; bottom: 0; width: 4px; background: var(--ceu); }
-.trajetoria li:last-child { padding-bottom: 0; }
-.trajetoria strong { display: block; font-size: calc(2.1rem * var(--porte)); line-height: 1; }
-.trajetoria span, .trajetoria time { display: block; }
-.trajetoria time { opacity: 0.75; }
+.sobre-lado { align-self: end; }
+.sobre h3 { font-size: 1.15rem; font-weight: 700; }
+.sobre h3 + p { margin-top: 0.3rem; }
+.tecnologias { margin: 1.1rem 0 2.6rem; font-size: calc(2.1rem * var(--porte)); line-height: 1; }
+.tecnologias li { position: relative; padding-left: 2.2rem; }
+.tecnologias li + li { margin-top: 0.9rem; }
+.tecnologias li::before { content: ""; position: absolute; left: 0; top: calc(0.5em - 7px); width: 14px; height: 14px; background: var(--ceu); transform: rotate(45deg); }
 
 /* Contato */
 .contato { background: var(--ceu); padding: clamp(5rem, 14vh, 9rem) clamp(1.25rem, 5vw, 5rem) clamp(7rem, 18vh, 10rem); }
