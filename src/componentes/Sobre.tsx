@@ -16,9 +16,9 @@ export function Sobre() {
             playlist.
           </p>
           <p>
-            Fora do trabalho, estou me aventurando em um jogo na Unity com C# e brinco de fazer outro no Roblox. Asa Noturna e Devil May Cry explicam o
-            resto do site.
+            Fora do trabalho, estou me aventurando em um jogo na Unity com C# e brinco de fazer outro no Roblox.
           </p>
+          <p>E o motivo do site ser nesse estilo? Ele foi inspirado em coisas que gosto e nos meus personagens favoritos.</p>
         </div>
         <div className="sobre-lado">
           <h3>Com o que eu trabalho</h3>
