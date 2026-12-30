@@ -195,7 +195,7 @@ export const PROJETOS: Projeto[] = [
 ];
 
 export const TRAJETORIA = [
-  { quando: "Desde agosto de 2026", onde: "Klubi", oque: "Aprendiz de TI, desenvolvendo sistemas internos" },
+  { quando: "Desde agosto de 2026", onde: "Klubi", oque: "TI e desenvolvimento de sistemas internos" },
   { quando: "Até dezembro de 2028", onde: "UNIP", oque: "Ciência da Computação" },
   { quando: "Outubro de 2025", onde: "DXC Technology", oque: "Analista de Infraestrutura" },
   { quando: "2023", onde: "Correia Revestimentos", oque: "Auxiliar Administrativo" },
