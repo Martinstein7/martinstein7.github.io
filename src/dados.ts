@@ -208,5 +208,4 @@ export const LINKS = {
   whatsapp: "https://wa.me/5511989011585",
   github: "https://github.com/Martinstein7",
   linkedin: "https://www.linkedin.com/in/willianmartins-dev10/",
-  curriculo: "https://github.com/Martinstein7/Martinstein7/blob/main/assets/curriculo-willian-martins.pdf",
 };
